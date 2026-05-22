@@ -6,6 +6,15 @@ const generateConfirmationCode = () => {
     return 'JR' + Math.random().toString(36).substring(2, 10).toUpperCase();
 };
 
+function monthNumberToName(month) {
+  const months = [
+    'Jan','Feb','Mar','Apr','May','Jun',
+    'Jul','Aug','Sep','Oct','Nov','Dec'
+  ];
+
+  return months[month - 1] || '';
+}
+
 /**
  * Converts kilometers to miles.
  * @param {number} km - The distance in kilometers.
@@ -26,4 +35,4 @@ const yenToUsd = (yen) => {
     return yen * exchangeRate;
 };
 
-export { generateConfirmationCode, kmToMiles, yenToUsd };
+export { generateConfirmationCode, kmToMiles, yenToUsd, monthNumberToName };

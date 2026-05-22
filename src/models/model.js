@@ -1,4 +1,4 @@
-import { generateConfirmationCode } from '../includes/helpers.js';
+import { generateConfirmationCode,  monthNumberToName } from '../includes/helpers.js';
 import { getDb as db } from './db-in-file.js';
 
 // ROUTE MODEL FUNCTIONS
@@ -144,9 +144,11 @@ export const getCompleteRouteDetails = async (routeId) => {
     const startStation = await getStationById(route.startStation);
     const endStation = await getStationById(route.endStation);
     const routeSchedules = await getSchedulesByRoute(routeId);
+    const formattedMonths = route.operatingMonths.map(monthNumberToName);
 
     return {
         ...route,
+        operatingMonths: formattedMonths,
         startStationDetails: startStation,
         endStationDetails: endStation,
         schedules: routeSchedules
